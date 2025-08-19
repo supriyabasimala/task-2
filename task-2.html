@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloom & Bliss Flower Shop</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff0f6;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff99cc, #ff66b2);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #ffe6f2;
+      padding: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #cc0066;
+      font-weight: bold;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Add Image Section */
+    .add-image {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .add-image input {
+      padding: 10px;
+      border: 1px solid #cc0066;
+      border-radius: 8px;
+      width: 60%;
+    }
+
+    .add-image button {
+      padding: 10px 15px;
+      background: #ff66b2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    /* Contact Form */
+    .contact {
+      background: #ffe6f2;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .contact form {
+      max-width: 400px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 10px;
+      border: 1px solid #cc0066;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .contact button {
+      background: #cc0066;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #ff66b2;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    /* Responsive */
+    @media(max-width:600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+      .add-image input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌸 Bloom & Bliss Flower Shop 🌸</h1>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#gallery">Flowers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Gallery Section -->
+  <section class="gallery" id="gallery">
+    <img src="https://m.media-amazon.com/images/I/51cv3kYVAuL._UF1000,1000_QL80_.jpg" alt="Roses">
+    <img src="https://www.gardeners.com/globalassets/articles/gardening/hero_thumbnail/7141-purple-tulips.jpg?$staticlink$" alt="Tulips">
+    <img src="https://cdn.sanity.io/images/pn4rwssl/production/e59501c9fe6b490c379273ee1263e2459d774998-1340x800.jpg?rect=137,0,1067,800&w=2880&h=2160&q=75&auto=format" alt="Lilies">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sunflower_sky_backdrop.jpg/1200px-Sunflower_sky_backdrop.jpg" alt="Sunflowers">
+  </section>
+
+  <!-- Add Image Section -->
+  <section class="add-image">
+    <h2>Add Your Favorite Flower 🌼</h2>
+    <input type="text" id="imageUrl" placeholder="Enter flower image URL">
+    <button onclick="addImage()">Add Flower</button>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact" id="contact">
+    <h2>Contact Us 🌷</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <div class="message" id="formMessage"></div>
+    </form>
+  </section>
+
+  <footer>
+    <p>🌹 Bloom & Bliss Flower Shop | Made with Love 🌹</p>
+  </footer>
+
+  <script>
+    // Add Image Function
+    function addImage() {
+      const url = document.getElementById('imageUrl').value;
+      if (url.trim() === '') {
+        alert('Please enter an image URL 🌸');
+        return;
+      }
+      const gallery = document.querySelector('.gallery');
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = "New Flower";
+      img.onclick = () => img.remove(); // click to remove
+      gallery.appendChild(img);
+      document.getElementById('imageUrl').value = '';
+    }
+
+    // Form Validation
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const formMessage = document.getElementById('formMessage');
+
+      if (!name || !email || !message) {
+        formMessage.style.color = 'red';
+        formMessage.textContent = '❌ Please fill out all fields';
+        return;
+      }
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        formMessage.style.color = 'red';
+        formMessage.textContent = '❌ Please enter a valid email';
+        return;
+      }
+
+      formMessage.style.color = 'green';
+      formMessage.textContent = '✅ Message sent successfully! 🌸';
+      document.getElementById('contactForm').reset();
+    });
+  </script>
+
+</body>
+</html>
